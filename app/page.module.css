@@ -1,0 +1,153 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+}
+
+.header {
+  background: #25292e;
+  color: #fff;
+}
+
+.navigation {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  min-height: 64px;
+  padding: 16px;
+  font-size: 14px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.navLink {
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.activeLink {
+  text-decoration: underline;
+  text-underline-offset: 7px;
+}
+
+.brand:hover, .navLink:hover {
+  color: #c9d1d9;
+}
+
+.header a:focus-visible {
+  outline-color: #fff;
+}
+
+.content {
+  flex: 1;
+  width: min(100%, 1012px);
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.notice {
+  width: 100%;
+}
+
+.notice h1 {
+  margin: 0 0 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #d8dee4;
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.description {
+  margin: 0 0 32px;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.stats {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 16px 20px;
+  border: 1px solid #d0d7de;
+  border-radius: 6px;
+  background: #f6f8fa;
+}
+
+.statValue {
+  font-size: 28px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.statLabel {
+  color: #59636e;
+  font-size: 14px;
+}
+
+.link {
+  display: inline-block;
+  margin-top: 24px;
+  color: #0969da;
+  font-size: 16px;
+  text-decoration: none;
+}
+
+.link:hover, .footer a:hover {
+  text-decoration: underline;
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  width: min(100%, 1012px);
+  margin: 0 auto;
+  padding: 16px 24px;
+  border-top: 1px solid #d8dee4;
+  color: #59636e;
+  font-size: 12px;
+}
+
+.footer a {
+  color: #0969da;
+  text-decoration: none;
+}
+
+@media (max-width: 767px) {
+  .navigation {
+    gap: 16px;
+    padding: 16px 8px;
+  }
+
+  .brandName {
+    display: none;
+  }
+
+  .content {
+    padding: 16px 8px;
+  }
+
+  .notice h1 {
+    font-size: 28px;
+  }
+
+  .description {
+    font-size: 16px;
+  }
+
+  .footer {
+    padding: 16px 8px;
+  }
+}

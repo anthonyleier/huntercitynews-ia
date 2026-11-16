@@ -1,13 +1,14 @@
+import { Suspense } from "react";
 import Confetti from "./confetti";
 import styles from "./page.module.css";
 
-export const dynamic = "force-dynamic";
+export const revalidate = 60;
 
 async function getPublishedContentCount() {
   try {
     const response = await fetch(
       "https://www.tabnews.com.br/api/v1/contents?page=1&per_page=1&strategy=new",
-      { cache: "no-store", signal: AbortSignal.timeout(10000) },
+      { next: { revalidate: 60 }, signal: AbortSignal.timeout(10000) },
     );
 
     if (!response.ok) return null;
@@ -19,9 +20,28 @@ async function getPublishedContentCount() {
   }
 }
 
-export default async function Home() {
+function ContentCount({ count = null, loading = false }) {
+  return (
+    <div className={styles.stats} aria-busy={loading}>
+      <span className={styles.statValue}>
+        {count === null ? "—" : count.toLocaleString("pt-BR")}
+      </span>
+      <span className={styles.statLabel}>
+        {count === null && !loading
+          ? "Não foi possível consultar o total de conteúdos agora."
+          : "conteúdos publicados no TabNews"}
+      </span>
+    </div>
+  );
+}
+
+async function PublishedContentCount() {
   const contentCount = await getPublishedContentCount();
 
+  return <ContentCount count={contentCount} />;
+}
+
+export default function Home() {
   return (
     <div className={styles.page}>
       <Confetti />
@@ -43,15 +63,10 @@ export default async function Home() {
           <p className={styles.description}>
             Estamos neste exato momento reconstruindo o TabNews, um lugar na internet para quem trabalha com tecnologia e precisa consumir conteúdos com valor concreto
           </p>
-          <div className={styles.stats} aria-live="polite">
-            <span className={styles.statValue}>
-              {contentCount === null ? "—" : contentCount.toLocaleString("pt-BR")}
-            </span>
-            <span className={styles.statLabel}>
-              {contentCount === null
-                ? "Não foi possível consultar o total de conteúdos agora."
-                : "conteúdos publicados no TabNews"}
-            </span>
+          <div aria-live="polite" aria-atomic="true">
+            <Suspense fallback={<ContentCount loading />}>
+              <PublishedContentCount />
+            </Suspense>
           </div>
           <a className={styles.link} href="https://www.tabnews.com.br/" target="_blank" rel="noreferrer">
             Visite o TabNews <span aria-hidden="true">↗</span>

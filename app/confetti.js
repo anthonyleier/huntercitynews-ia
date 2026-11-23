@@ -25,7 +25,9 @@ export default function PageConfetti() {
       }
 
       if (typeof window.requestIdleCallback === "function") {
-        const id = window.requestIdleCallback(() => setEnabled(true), { timeout: 1000 });
+        const id = window.requestIdleCallback(() => setEnabled(true), {
+          timeout: 1000,
+        });
         cancelScheduled = () => window.cancelIdleCallback(id);
       } else {
         const id = window.setTimeout(() => setEnabled(true), 200);

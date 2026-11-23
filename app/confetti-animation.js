@@ -11,7 +11,9 @@ export default function ConfettiAnimation({ onComplete }) {
       const width = window.innerWidth;
       const height = window.innerHeight;
       setSize((current) =>
-        current.width === width && current.height === height ? current : { width, height },
+        current.width === width && current.height === height
+          ? current
+          : { width, height },
       );
     };
     resize();

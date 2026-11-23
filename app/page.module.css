@@ -41,7 +41,8 @@
   text-underline-offset: 7px;
 }
 
-.brand:hover, .navLink:hover {
+.brand:hover,
+.navLink:hover {
   color: #c9d1d9;
 }
 
@@ -104,7 +105,8 @@
   text-decoration: none;
 }
 
-.link:hover, .footer a:hover {
+.link:hover,
+.footer a:hover {
   text-decoration: underline;
 }
 

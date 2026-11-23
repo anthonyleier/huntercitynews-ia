@@ -1,4 +1,5 @@
 # huntercitynews-ia
+
 Implementação do https://tabnews.com.br utilizando agentes de IA
 
 Next.js 16.2.12 com App Router. Requer Node.js 20.9 ou superior.
@@ -31,6 +32,33 @@ npm run dev
 ```
 
 Acesse http://localhost:3000.
+
+Para verificar o código com ESLint:
+
+```sh
+npm run lint
+```
+
+A configuração segue a [documentação oficial do Next.js](https://nextjs.org/docs/app/api-reference/config/eslint),
+com as regras de Core Web Vitals de `eslint-config-next`. O comando apenas
+reporta problemas, sem corrigir os arquivos automaticamente.
+
+Para formatar os arquivos com Prettier:
+
+```sh
+npm run format
+```
+
+Para verificar a formatação sem alterar os arquivos:
+
+```sh
+npm run format:check
+```
+
+O projeto usa os padrões do Prettier, definidos pela configuração
+`.prettierrc.json`. O arquivo `.prettierignore` exclui dependências, artefatos
+de build, arquivos de lock e skills locais. A configuração do ESLint inclui
+`eslint-config-prettier` para evitar conflitos com a formatação.
 
 Para executar em produção:
 

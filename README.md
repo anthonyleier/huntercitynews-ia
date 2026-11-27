@@ -60,6 +60,22 @@ O projeto usa os padrões do Prettier, definidos pela configuração
 de build, arquivos de lock e skills locais. A configuração do ESLint inclui
 `eslint-config-prettier` para evitar conflitos com a formatação.
 
+O `npm install` (ou `npm ci`) também instala o hook de pre-commit pelo script
+`prepare` do Husky. Antes de cada commit, o lint-staged executa ESLint nos
+arquivos JavaScript (`.js`, `.jsx`, `.mjs` e `.cjs`) staged e
+`prettier --check --ignore-unknown` em todos os arquivos staged. O Prettier
+respeita `.prettierignore` e ignora formatos que não reconhece.
+Erros de lint ou de formatação bloqueiam o commit sem corrigir os arquivos
+automaticamente. Corrija o código, execute `npm run format` quando necessário
+e adicione as correções com `git add` antes de tentar novamente.
+Alterações fora do stage não são verificadas pelo hook.
+
+A configuração segue a documentação do
+[Husky 9.1.7](https://github.com/typicode/husky/blob/v9.1.7/docs/get-started.md)
+e do [lint-staged 15.5.2](https://github.com/lint-staged/lint-staged/blob/v15.5.2/README.md).
+Essa versão do lint-staged mantém compatibilidade com o requisito de Node.js
+20.9 do projeto.
+
 Para executar em produção:
 
 ```sh
